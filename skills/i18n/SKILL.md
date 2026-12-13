@@ -50,7 +50,10 @@ Make every user-facing string locale-aware and every layout resilient to transla
 ### 4. Validate
 
 - Every declared locale has complete key coverage (missing keys silently fall back — check explicitly)
+- **Verify every message is non-empty** — run a programmatic check across all `messages.json` files; empty strings render as blank UI and are worse than fallback
+- When bulk-adding keys to many locales: inject via script, then diff key sets AND check for empty/corrupted values. If a locale can't be properly translated in-session, fall back to `default_locale` text and flag `[needs-native-review]` — never ship empty or placeholder strings
 - Pseudo-localization test: expand strings ~30-40% length, inject accented chars, verify no truncation/overlap
+- Set `document.documentElement.lang`/`dir` from `chrome.i18n.getUILanguage()` — a hardcoded `lang` attribute fails WCAG 3.1.1 for every non-default locale (found in DevToolsEnabler v8.5)
 - Switch locale → reload → verify no `__MSG_` leaks in UI
 
 ## Rules
