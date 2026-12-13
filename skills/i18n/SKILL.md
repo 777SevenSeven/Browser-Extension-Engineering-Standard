@@ -62,6 +62,7 @@ Make every user-facing string locale-aware and every layout resilient to transla
 - Never concatenate translated fragments (`getMessage('a') + getMessage('b')` breaks grammar in most languages)
 - `default_locale` must always be complete — it is the fallback for every missing key
 - Log messages and error codes stay in English; only user-facing text is localized
+- **The package's `_locales/` is the source of truth for store languages.** Stores can only display/update listing locales that exist in the shipped package (`manifest.name`/`description` keys drive the localized store name/summary). A language absent from `_locales` cannot appear on the store listing — coordinate with Growth-Engineering-Standard `/internationalization` for which markets to ship, and flag the package-locale list in the release manifest so `/release-governance` can verify listing coverage
 
 ## Validation
 

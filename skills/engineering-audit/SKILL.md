@@ -30,7 +30,7 @@ Give an objective, repeatable score for extension engineering health — and a c
 | Security & Permissions | 20% | Permission-to-feature matrix completeness, message validation, CSP, storage hygiene, dependency audit, content-script safety |
 | Code Quality | 15% | Structure, separation of concerns, dead code, error handling, dependency sanity |
 | Cross-Browser Readiness | 15% | MV3 correctness, API portability, feature detection, gecko settings, per-browser test evidence, marketplace packaging |
-| Internationalization | 15% | Key coverage + non-empty messages, hardcoded strings, plural/RTL handling, pseudo-locale resilience |
+| Internationalization | 15% | Key coverage + non-empty messages, hardcoded strings, plural/RTL handling, pseudo-locale resilience, `_locales/` coverage vs intended store markets |
 | Product Analytics | 15% | Event taxonomy exists, VVEs defined for core features, privacy compliance, instrumentation coverage |
 
 Each dimension scores 0-100 from **checklist items that are verifiable in code**. See `templates/audit-report.md` for the full checklist per dimension.
