@@ -2,6 +2,14 @@
 
 > *Every feature must be measurable. Every release must be recoverable. Every change must preserve the product's integrity.*
 
+## Checklist chain (mandatory handoff)
+
+Work in this repo follows `CHECKLIST.md` at the repo root — run it top to bottom for engineering tasks. **When the checklist completes, continue to the next repo's checklist** — the chain is:
+
+`Growth → Browser-Extension-Engineering → Release-Safety → README-Engineering → (loop to Growth)`
+
+Do not stop at this repo's boundary if the user's goal spans the full product lifecycle — the checklist's Handoff section names the next repo. Each repo's checklist prescribes its own verification standards; finishing one without starting the next is an incomplete task unless the user scoped the work to this repo only.
+
 This repo covers **build quality and product measurement**. The delivery-safety layer (git workflow, feature flags, experimentation, release management, disaster recovery) lives in the sibling repo **Release-Safety-Standard** — its skills are referenced below where relevant.
 
 ## Mandatory Engineering Safety Rules
