@@ -20,7 +20,7 @@ No release ships on vibes. This skill orchestrates the other skills into a singl
 - Mid-development check-ins (use `/engineering-audit` for those)
 - Post-release analysis (that's `/product-analytics` reporting)
 
-## The gate — 5 pillars, 15 checks
+## The gate — 5 pillars, 17 checks
 
 | # | Pillar | Check | Evidence required |
 |---|---|---|---|
@@ -39,6 +39,8 @@ No release ships on vibes. This skill orchestrates the other skills into a singl
 | 13 | Quality | `/engineering-audit` run; no score regression vs. previous | audit report dated |
 | 14 | Privacy | Data-collection disclosures match actual payloads | privacy review note |
 | 15 | Store readiness | Per-marketplace submission checklist status known | marketplace-readiness checklist |
+| 16 | Release safety | Rollback plan documented; previous stable tag identified | `templates/rollback-plan.md` |
+| 17 | Release safety | Release freeze honored — only justified fixes since freeze start | branch/commit log |
 
 ## Workflow
 
@@ -52,7 +54,7 @@ For each check, find the artifact (report, test output, diff). **A check passes 
 - **PASS WITH CONDITIONS**: non-critical items pending, each with owner + deadline
 - **FAIL**: any critical check failed → release recommendation BLOCKED
 
-Critical checks (any fail = BLOCK): 1-3 (untested browser = untested release), 4-5 ( unjustified permissions), 8 (security), 10 (red tests), 13 (score regression unexplained), 14 (privacy mismatch).
+Critical checks (any fail = BLOCK): 1-3 (untested browser = untested release), 4-5 (unjustified permissions), 8 (security), 10 (red tests), 13 (score regression unexplained), 14 (privacy mismatch), 16 (no rollback plan on MINOR/MAJOR or data-migration releases).
 
 ### 3. Block or approve
 
