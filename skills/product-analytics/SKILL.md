@@ -61,6 +61,7 @@ Hard rules (`references/privacy-first-analytics.md` has the full policy):
 - Backend or endpoint decision: self-hosted collector vs. privacy-respecting analytics (Plausible-style) vs. local-only export — document choice
 - Offline queueing where appropriate; never block UX on telemetry
 - Dedupe VVEs (per domain+session+event-type window) before counting
+- **Instrumentation is not done until someone can see the numbers** — a collector endpoint without a dashboard, or a dashboard without defined access, means the loop is open. See `references/dashboard-visualization.md` for dashboard requirements, store-vs-product analytics separation, and the audit-first handoff checklist when delegating to an agent
 
 ### 4. Cross-marketplace normalization
 
@@ -97,4 +98,5 @@ Transform events into a Product Impact Report (`templates/product-impact-report.
 - `references/kpi-framework.md` — metric definitions per funnel stage
 - `references/value-measurement.md` — VVE design patterns per feature type
 - `references/privacy-first-analytics.md` — data minimization policy
+- `references/dashboard-visualization.md` — turning instrumentation into a viewable dashboard; store vs. product analytics
 - `references/stakeholder-reporting.md` — report structure for non-technical audiences
