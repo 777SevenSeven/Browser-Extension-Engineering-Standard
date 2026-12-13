@@ -39,7 +39,7 @@ No release ships on vibes. This skill orchestrates the other skills into a singl
 | 13 | Quality | `/engineering-audit` run; no score regression vs. previous | audit report dated |
 | 14 | Privacy | Data-collection disclosures match actual payloads | privacy review note |
 | 15 | Store readiness | Per-marketplace submission checklist status known | marketplace-readiness checklist |
-| 16 | Release safety | Rollback plan documented; previous stable tag identified | `templates/rollback-plan.md` |
+| 16 | Release safety | Rollback plan documented; previous stable tag identified | `templates/rollback-plan.md` (Release-Safety-Standard) |
 | 17 | Release safety | Release freeze honored — only justified fixes since freeze start | branch/commit log |
 
 ## Workflow

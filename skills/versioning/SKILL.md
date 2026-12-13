@@ -69,7 +69,7 @@ Draft notes for store listing "what's new" field: concise, benefit-first, under 
 
 ### 6. Rollback plan
 
-Know the previous version's tag before releasing. For MINOR/MAJOR or any data-migration release, produce `templates/rollback-plan.md` — full procedure in `/release-management`. For data-migration releases, document whether downgrade is safe (schema versioning).
+Know the previous version's tag before releasing. For MINOR/MAJOR or any data-migration release, produce `templates/rollback-plan.md` from **Release-Safety-Standard** (`/release-management` there) — full procedure lives in the sibling repo. For data-migration releases, document whether downgrade is safe (schema versioning).
 
 ## Rules
 

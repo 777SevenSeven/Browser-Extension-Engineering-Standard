@@ -2,20 +2,22 @@
 
 > *Every feature must be measurable. Every release must be recoverable. Every change must preserve the product's integrity.*
 
+This repo covers **build quality and product measurement**. The delivery-safety layer (git workflow, feature flags, experimentation, release management, disaster recovery) lives in the sibling repo **Release-Safety-Standard** — its skills are referenced below where relevant.
+
 ## Mandatory Engineering Safety Rules
 
 ### 1. Stable baseline
-- Never modify `main` directly for features/fixes — branch first (`/git-workflow`)
+- Never modify `main` directly for features/fixes — branch first (Release-Safety-Standard `/git-workflow`)
 - Always preserve a known stable baseline (last release tag)
 - Never overwrite the only recoverable version; never force-push shared branches or delete published tags without explicit authorization
 
 ### 2. Feature isolation
-- Large features are decomposed into manageable, independently reviewable branches
+- Large features are decomposed into manageable, independently reviewable branches (Release-Safety-Standard `/feature-management`)
 - Keep changes scoped; don't mix unrelated modifications
-- Use feature flags for experimental/uncertain features (`/feature-management`)
+- Use feature flags for experimental/uncertain features
 
 ### 3. Rollback readiness
-- Every significant change has a documented recovery strategy (`/release-management`)
+- Every significant change has a documented recovery strategy (Release-Safety-Standard `/release-management`)
 - Preserve release tags and submission artifacts
 - Prefer `git revert` on shared history; `reset` only on local unpushed work
 - Data/storage migrations must be reversible or have a documented recovery build
@@ -29,8 +31,8 @@
 - Never publish an unvalidated release; store submission always needs explicit human approval
 
 ### 5. Product feedback
-- Monitor feature adoption and regressions via VVEs (`/product-analytics`)
-- Compare metrics against pre-defined baselines; pre-define rollback criteria before exposure (`/experimentation`)
+- Monitor feature adoption and regressions via VVEs (`/product-analytics` + Release-Safety-Standard `/experimentation`)
+- Compare metrics against pre-defined baselines; pre-define rollback criteria before exposure
 - Investigate negative signals; recommend retain/improve/revert on evidence
 - Low usage ≠ dissatisfaction — check value depth before killing niche features
 
@@ -44,30 +46,37 @@
 2. Then route by task:
 
 - New feature / refactor / "clean this up" → `/code-quality`
-- Large feature, experiment, flag, feature removal → `/feature-management`
-- "Should we keep this?" / post-release metrics / experiment results → `/experimentation`
 - Manifest permissions, host patterns → `/permission-governance`
 - "Add language X" / locale issues → `/i18n`
 - "Make it accessible" / a11y issues → `/accessibility`
 - HTML/metadata/structured content → `/seo-in-code`
 - `chrome.*`/`browser.*` APIs, manifest portability, store prep → `/cross-browser`
 - "Track usage" / KPIs / instrumentation / impact reports → `/product-analytics`
-- Branches, commits, PRs, merges, git recovery → `/git-workflow`
-- Release planning, freeze, rollback, "can we revert?" → `/release-management`
-- Release incident, corrupted data, lost artifacts → `/disaster-recovery`
 - Before release / after changes / regressions → `/testing`
 - "How good is this extension?" → `/engineering-audit`
 - "Ready to release?" / version bump → `/release-audit` FIRST, then `/versioning`
+
+**Release-Safety-Standard** (sibling repo):
+
+- Branches, commits, PRs, merges → `/git-workflow`
+- Large feature, flag, feature removal → `/feature-management`
+- Experiment, adoption metrics, keep/kill → `/experimentation`
+- Release planning, freeze, rollback → `/release-management`
+- Release incident, recovery → `/disaster-recovery`
 
 ## Execution hierarchy
 
 ```
 code-quality → permission-governance → i18n → accessibility → security
-→ cross-browser → seo-in-code → product-analytics → feature-management
-→ testing → engineering-audit → release-audit
-→ release-management → versioning
+→ cross-browser → seo-in-code → product-analytics → testing
+→ engineering-audit → release-audit → versioning
 ```
 
-Parallel/ongoing: `/experimentation` wraps flagged features end-to-end; `/git-workflow` applies to every change; `/disaster-recovery` only during incidents.
+Full lifecycle (spanning both repos):
+
+```
+git-workflow → feature-management → experimentation → [this repo's gate]
+→ release-management → versioning → publish → measure → recover
+```
 
 Skip skills that don't apply — but **never skip `/release-audit` + `/versioning` before a release**, and never skip rollback planning on MINOR/MAJOR or data-migration releases.
