@@ -61,6 +61,7 @@ This repo covers **build quality and product measurement**. The delivery-safety 
 - HTML/metadata/structured content → `/seo-in-code`
 - `chrome.*`/`browser.*` APIs, manifest portability, store prep → `/cross-browser`
 - "Track usage" / KPIs / instrumentation / impact reports → `/product-analytics`
+- Install/update page, onboarding, what's-new, review CTA, lifecycle surfaces → `/onboarding`
 - Before release / after changes / regressions → `/testing`
 - "How good is this extension?" → `/engineering-audit`
 - "Ready to release?" / version bump → `/release-audit` FIRST, then `/versioning`
