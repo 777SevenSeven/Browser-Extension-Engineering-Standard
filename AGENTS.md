@@ -37,6 +37,7 @@ This repo covers **build quality and product measurement**. The delivery-safety 
 - Validate Chrome, Firefox and Edge — installed ≠ compatible
 - Audit permissions and accessibility; verify analytics privacy
 - Never publish an unvalidated release; store submission always needs explicit human approval
+- Publication to stores is orchestrated exclusively by Release-Safety-Standard `/release-governance` — skills here produce evidence and artifacts, they never submit packages or flip listings live on their own initiative
 
 ### 5. Product feedback
 - Monitor feature adoption and regressions via VVEs (`/product-analytics` + Release-Safety-Standard `/experimentation`)
