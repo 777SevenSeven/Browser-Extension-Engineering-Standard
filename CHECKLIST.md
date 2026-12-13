@@ -3,7 +3,7 @@
 Agent checklist for build-quality and measurement work on a browser extension.
 
 **Prerequisites:** product/market context from Growth-Engineering-Standard (or standalone engineering task).
-**Next repo:** Release-Safety-Standard (delivery safety) → then README-Engineering-Standard.
+**Next repo:** Browser-Extension-QA (behavioral validation + evidence) → then Release-Safety-Standard (delivery safety) → then README-Engineering-Standard.
 
 ## 1. Baseline
 
@@ -58,5 +58,5 @@ Agent checklist for build-quality and measurement work on a browser extension.
 
 ✅ This repo's checklist complete.
 
-**Continue to:** [Release-Safety-Standard/CHECKLIST.md](https://github.com/777SevenSeven/Release-Safety-Standard/blob/main/CHECKLIST.md)
-— delivery safety: git workflow, feature flags, release freeze, rollback plan, monitoring.
+**Continue to:** [Browser-Extension-QA/CHECKLIST.md](https://github.com/777SevenSeven/Browser-Extension-QA/blob/main/CHECKLIST.md)
+— prove features actually work: functional/UI/storage/analytics/accessibility/cross-browser/regression with evidence. Then Release-Safety for delivery.

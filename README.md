@@ -75,12 +75,13 @@ Upstream (Release-Safety-Standard): `git-workflow` → `feature-management` → 
 
 ## Relationship to sibling repos — the value chain
 
+- **Browser-Extension-QA** — proves the product actually works: functional/UI/storage/analytics/accessibility/cross-browser/regression testing with evidence-backed reports.
 - **Release-Safety-Standard** — the delivery-safety layer: git governance, feature lifecycle, experimentation, release management, disaster recovery.
 - **Growth-Engineering-Standard** decides *where* to grow — researches **all three marketplaces**.
 - **This repo** decides *how well* the product is built and *whether it proves its value*.
 - **README-Engineering-Standard** decides how it's *presented* — turning verified metrics into portfolio evidence.
 
-Chain: Engineering instruments VVEs → Growth uses data for market decisions → README presents verified impact → Release-Safety governs how changes ship and recover.
+Chain: Engineering instruments VVEs → QA proves behavior with evidence → Growth uses data for market decisions → README presents verified impact → Release-Safety governs how changes ship and recover.
 
 ## Status
 
