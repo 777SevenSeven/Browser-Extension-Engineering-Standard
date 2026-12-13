@@ -1,6 +1,6 @@
 ---
 name: engineering-audit
-description: Produce a scored engineering assessment of a browser extension across five dimensions — accessibility 25%, security 25%, code quality 20%, compatibility 15%, i18n 15%. Use for baseline audits, pre-release gates, or "how good is this extension?" questions. Scores derive from verifiable criteria, never vibes.
+description: Produce a scored engineering assessment of a browser extension across six dimensions — accessibility 20%, security & permissions 20%, code quality 15%, cross-browser readiness 15%, internationalization 15%, product analytics 15%. Use for baseline audits, pre-release gates, or "how good is this extension?" questions. Scores derive from verifiable criteria, never vibes.
 ---
 
 # Engineering Audit
@@ -12,7 +12,7 @@ Give an objective, repeatable score for extension engineering health — and a c
 ## When to use
 
 - First contact with a new extension repo (baseline)
-- Before a major release
+- Before a major release (or feed `/release-audit`)
 - After a large change (verify improvement)
 - "Audit this extension" requests
 
@@ -20,16 +20,18 @@ Give an objective, repeatable score for extension engineering health — and a c
 
 - Single-bug debugging (just fix the bug)
 - Store listing quality (that's Growth-Engineering-Standard `/discoverability-review`)
+- Pre-release go/no-go (that's `/release-audit` — it consumes this audit)
 
 ## Scoring model
 
 | Dimension | Weight | Core criteria |
 |---|---|---|
-| Accessibility | 25% | Keyboard nav, focus, names/roles, contrast, ARIA correctness, reduced motion, error announcement |
-| Security | 25% | Permission minimality, message validation, CSP, storage hygiene, dependency audit, content-script safety |
-| Code Quality | 20% | Structure, separation of concerns, dead code, error handling, dependency sanity |
-| Compatibility | 15% | MV3 correctness, cross-browser API usage, feature detection, manifest portability |
-| Internationalization | 15% | Key coverage, hardcoded strings, plural/RTL handling, pseudo-locale resilience |
+| Accessibility | 20% | Keyboard nav, focus, names/roles, contrast, ARIA correctness, reduced motion, error announcement |
+| Security & Permissions | 20% | Permission-to-feature matrix completeness, message validation, CSP, storage hygiene, dependency audit, content-script safety |
+| Code Quality | 15% | Structure, separation of concerns, dead code, error handling, dependency sanity |
+| Cross-Browser Readiness | 15% | MV3 correctness, API portability, feature detection, gecko settings, per-browser test evidence, marketplace packaging |
+| Internationalization | 15% | Key coverage + non-empty messages, hardcoded strings, plural/RTL handling, pseudo-locale resilience |
+| Product Analytics | 15% | Event taxonomy exists, VVEs defined for core features, privacy compliance, instrumentation coverage |
 
 Each dimension scores 0-100 from **checklist items that are verifiable in code**. See `templates/audit-report.md` for the full checklist per dimension.
 
@@ -54,7 +56,9 @@ For each dimension, gather findings with file/line evidence. Use the other skill
 
 ### 4. Weighted total
 
-`total = 0.25·a11y + 0.25·sec + 0.20·qual + 0.15·compat + 0.15·i18n`
+`total = 0.20·a11y + 0.20·secPerm + 0.15·qual + 0.15·crossBrowser + 0.15·i18n + 0.15·analytics`
+
+Permission governance findings feed Security & Permissions; marketplace readiness feeds Cross-Browser; VVE coverage feeds Product Analytics. A dimension that can't be assessed gets a range + reason, not a fake number.
 
 ### 5. Report
 
